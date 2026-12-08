@@ -1,13 +1,24 @@
-int inPin = 7;    // pushbutton connected to digital pin 7
-int val = 0;      // variable to store the read value
-
+int inPin = 7;
+int val = 0;
 void setup() {
-  Serial.begin ();
-  pinMode(inPin, );    // sets the digital pin 7 as input
+// put your setup code here, to run once:
+Serial.begin(9600);
+pinMode(inPin, INPUT);
+pinMode(4, OUTPUT);
 }
 
 void loop() {
-  val = digitalRead(inPin);   // read the input pin
-  // print val as a binary number to the Serial Monitor using Serial.println()
-  // delay 500 ms
+// put your main code here, to run repeatedly:
+val = digitalRead(inPin);
+Serial.println(val);
+delay(50);
+if (val == 0) {
+digitalWrite(4, HIGH);
+delay(10);
+digitalWrite(4, LOW);
+delay(10);
+}
+else(val == 1);
+digitalWrite(4, LOW);
+delay(50);
 }
